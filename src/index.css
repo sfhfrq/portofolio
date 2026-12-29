@@ -1,0 +1,66 @@
+/**
+ * ==============================================================================
+ * STYLESHEET GLOBAL: index.css
+ * ==============================================================================
+ * Mengimpor direktif Tailwind CSS dan mengatur kelas utilitas kustom seperti:
+ * 1. .ambient-gradient-bg : Gradasi background gelap berestetika tinggi
+ * 2. .ambient-grid-pattern : Pola garis grid halus transparan
+ * 3. .barcode-lines-pattern-dark : Pola barcode putih untuk kartu Lanyard
+ * 4. Custom scrollbar gelap
+ * ==============================================================================
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* Pola garis barcode putih kontras pada kartu Lanyard */
+  .barcode-lines-pattern-dark {
+    background: repeating-linear-gradient(
+      90deg,
+      #F8FAFC,
+      #F8FAFC 2px,
+      transparent 2px,
+      transparent 4px,
+      #F8FAFC 4px,
+      #F8FAFC 7px,
+      transparent 7px,
+      transparent 9px
+    );
+  }
+}
+
+/* Latar Belakang Gradasi Ambient Bercahaya (TikTok Aesthetic Dark Theme) */
+.ambient-gradient-bg {
+  background-color: #030712;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.08) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+}
+
+/* Pola Kotak Grid Halus di Latar Belakang */
+.ambient-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Kustomisasi scrollbar browser agar senada dengan dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
